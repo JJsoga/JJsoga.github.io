@@ -10,17 +10,11 @@ const { project, topicsLabel } = Astro.props;
 ---
 
 <article class="current-project-card">
-	<div class="project-card__topline">
-		<span class="project-card__number" aria-hidden="true">{project.number}</span>
-		<div class="project-card__meta">
-			<span class="project-card__status project-card__status--current">{project.status}</span>
-			<span class="project-card__institution">{project.institution}</span>
-		</div>
-	</div>
 	<div class="project-card__body">
-		<p class="project-card__eyebrow">{project.summary}</p>
-		<h3>{project.title}</h3>
-		<p class="project-card__description">{project.detail}</p>
+		<h3>{project.displayTitle}</h3>
+		<p class="project-card__subtitle">{project.displaySubtitle}</p>
+		<p class="project-institution">{project.institution}</p>
+		<p class="project-card__description"><strong>{project.title}</strong> — {project.detail}</p>
 	</div>
 	<div class="project-card__footer">
 		<ul class="tag-list" aria-label={`${project.title} ${topicsLabel}`}>

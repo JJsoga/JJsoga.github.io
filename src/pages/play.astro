@@ -20,14 +20,13 @@ const homeHref = import.meta.env.BASE_URL;
 				<span class="brand-name">Hexin Chen</span>
 			</a>
 			<nav aria-label="Main navigation">
-				<a class="play-home" href={homeHref}><span aria-hidden="true">←</span> Back home</a>
+				<a class="play-home" href={homeHref}>Back home</a>
 			</nav>
 		</div>
 	</header>
 
 	<main id="main-content" class="play-page">
 		<section class="play-intro" aria-labelledby="play-title">
-			<p class="section-kicker">Play / experiment 001</p>
 			<h1 id="play-title">A little room to play.</h1>
 			<p>Give a letter a nudge. Throw an image around. Make a little mess, then bring it all back.</p>
 		</section>
@@ -38,7 +37,7 @@ const homeHref = import.meta.env.BASE_URL;
 
 		<footer class="play-footer">
 			<p>A small, ongoing experiment in how a page can respond to you.</p>
-			<a href={homeHref}>Back to the usual things <span aria-hidden="true">↗</span></a>
+			<a href={homeHref}>Back to the usual things</a>
 		</footer>
 	</main>
 </BaseLayout>

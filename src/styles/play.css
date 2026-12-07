@@ -1,11 +1,11 @@
 .play-page {
-	width: min(100%, 1100px);
+	width: min(calc(100% - 2 * var(--gutter)), var(--max-width));
 	margin: 0 auto;
-	padding: clamp(2.75rem, 6vw, 5rem) var(--gutter) 2rem;
+	padding: var(--section-space) 0 2rem;
 }
 
 .play-nav {
-	max-width: 1100px;
+	max-width: var(--max-width);
 }
 
 .play-home {
@@ -14,7 +14,7 @@
 	align-items: center;
 	gap: 0.65rem;
 	color: var(--muted);
-	font-size: 0.83rem;
+	font-size: .9375rem;
 }
 
 .play-home:hover,
@@ -22,15 +22,11 @@
 	color: var(--accent);
 }
 
-.play-intro .section-kicker {
-	margin-bottom: 1rem;
-}
-
 .play-intro h1 {
 	font-family: var(--serif);
-	font-size: clamp(2.8rem, 6vw, 4.75rem);
+	font-size: clamp(2.25rem, 5vw, 3.25rem);
 	font-weight: 400;
-	letter-spacing: -0.055em;
+	letter-spacing: normal;
 	line-height: 1.05;
 }
 
@@ -69,12 +65,12 @@
 	display: block;
 	margin-bottom: 0.5rem;
 	color: var(--muted);
-	font-family: var(--mono);
-	font-size: 0.64rem;
+	font-family: var(--sans);
+	font-size: .9375rem;
 	font-weight: 600;
-	letter-spacing: 0.07em;
+	letter-spacing: normal;
 	line-height: 1.5;
-	text-transform: uppercase;
+	text-transform: none;
 }
 
 .play-field {
@@ -86,12 +82,12 @@
 	min-height: 44px;
 	max-width: 100%;
 	padding: 0.5rem 0.7rem;
-	border: 1px solid var(--rule);
+	border: 1px solid var(--line);
 	border-radius: 0;
 	background: var(--surface);
 	color: var(--ink);
 	font: inherit;
-	font-size: 0.8rem;
+	font-size: .9375rem;
 	line-height: 1.4;
 	cursor: pointer;
 }
@@ -113,12 +109,13 @@
 .playground :is(button, select, input):disabled,
 .play-controls:disabled .play-mode-options label {
 	cursor: not-allowed;
-	opacity: 0.55;
+	opacity: 1;
+	color: var(--muted);
 }
 
 .play-mode-options {
 	display: flex;
-	border: 1px solid var(--rule);
+	border: 1px solid var(--line);
 }
 
 .play-mode-options label {
@@ -147,12 +144,13 @@
 	align-items: center;
 	justify-content: center;
 	background: var(--surface);
-	font-size: 0.8rem;
+	font-size: .9375rem;
 }
 
 .play-mode-options input:checked + span {
-	background: var(--accent);
-	color: white;
+	background: var(--card);
+	color: var(--ink);
+	box-shadow: inset 0 -3px var(--accent);
 }
 
 .play-mode-options input:focus-visible + span {
@@ -199,7 +197,7 @@
 	flex-wrap: wrap;
 	gap: 0.5rem;
 	color: var(--muted);
-	font-size: 0.75rem;
+	font-size: .9375rem;
 }
 
 .play-trail-control {
@@ -208,7 +206,7 @@
 	flex-wrap: wrap;
 	gap: 0.3rem 1rem;
 	padding-bottom: 0.75rem;
-	font-size: 0.8rem;
+	font-size: .9375rem;
 }
 
 .play-trail-control label {
@@ -228,7 +226,7 @@
 }
 
 .play-stage {
-	border: 1px solid var(--rule);
+	border: 1px solid var(--line);
 	background: var(--surface);
 }
 
@@ -257,7 +255,7 @@
 	flex-direction: column;
 	gap: 1.5rem;
 	color: var(--muted);
-	font-size: 0.85rem;
+	font-size: .9375rem;
 	text-align: center;
 }
 
@@ -270,7 +268,7 @@
 .play-instructions {
 	padding-top: 1rem;
 	color: var(--muted);
-	font-size: 0.83rem;
+	font-size: .9375rem;
 }
 
 .play-status {
@@ -283,7 +281,7 @@
 	margin-top: 0.75rem;
 	padding: 0.7rem 0.9rem;
 	border-left: 2px solid var(--accent);
-	background: #eaf0f9;
+	background: var(--card);
 	color: var(--ink);
 }
 
@@ -309,14 +307,14 @@
 .play-originals summary {
 	min-height: 44px;
 	padding: 0.9rem 0;
-	font-size: 0.83rem;
+	font-size: .9375rem;
 	cursor: pointer;
 }
 
 .play-originals summary > span {
 	margin-left: 0.6rem;
 	color: var(--muted);
-	font-size: 0.75rem;
+	font-size: .9375rem;
 }
 
 .play-originals-grid {
@@ -347,7 +345,7 @@
 .play-originals figcaption {
 	margin-top: 0.5rem;
 	color: var(--muted);
-	font-size: 0.72rem;
+	font-size: .9375rem;
 }
 
 .play-footer {
@@ -358,7 +356,7 @@
 	flex-wrap: wrap;
 	gap: 0.25rem 2rem;
 	color: var(--muted);
-	font-size: 0.75rem;
+	font-size: .9375rem;
 }
 
 .play-footer a {

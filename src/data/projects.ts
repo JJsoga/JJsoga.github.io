@@ -8,6 +8,8 @@ export type ProjectField = {
 type FlagshipProjectBase = {
 	number: string;
 	title: string;
+	displayTitle: string;
+	displaySubtitle: string;
 	institution: string;
 	descriptor: string;
 	description: string;
@@ -64,6 +66,8 @@ export type FlagshipProject =
 export type CurrentProject = {
 	number: string;
 	title: string;
+	displayTitle: string;
+	displaySubtitle: string;
 	institution: string;
 	status: string;
 	summary: string;
@@ -82,10 +86,12 @@ export const projectContentByLocale = {
 			{
 				number: '01',
 				title: 'Neural Audio Tokenization',
+				displayTitle: 'Audio Tokenization',
+				displaySubtitle: 'Multi-scale audio tokens',
 				institution: 'Tsinghua University',
 				descriptor: 'Multi-scale discrete representation learning for neural audio systems.',
 				description:
-					'Explored discrete neural audio representations through a dual-stream quantization design with separate semantic and acoustic streams at different temporal resolutions. Worked on quantization-module development, alternative quantization designs, controlled baseline comparisons, and ablation-based evaluation.',
+					'Neural Audio Tokenization focused on multi-scale discrete representations for neural audio systems, using a dual-stream quantization design with separate semantic and acoustic streams at different temporal resolutions. Worked on quantization-module development, alternative quantization designs, controlled baseline comparisons, and ablation-based evaluation.',
 				fields: [
 					{
 						label: 'Architecture',
@@ -126,11 +132,13 @@ export const projectContentByLocale = {
 			{
 				number: '02',
 				title: 'Breathing Sensing for HCI',
+				displayTitle: 'Breathing Sensing',
+				displaySubtitle: 'Breathing & cognition',
 				institution: 'University of Chicago',
 				descriptor:
 					'Physiological sensing and machine learning for cognitive-state estimation.',
 				description:
-					'Contributed to a human-centered computing research project exploring physiological sensing and machine learning for cognitive-state estimation in everyday environments. Developed signal-processing and machine-learning components for physiological feature extraction and cognitive-load estimation, while investigating user variability and practical sensing challenges.',
+					'Contributed to Breathing Sensing for HCI, a human-centered computing research project exploring physiological sensing and machine learning for cognitive-state estimation in everyday environments. Developed signal-processing and machine-learning components for physiological feature extraction and cognitive-load estimation, while investigating user variability and practical sensing challenges.',
 				fields: [
 					{
 						label: 'Contribution',
@@ -168,11 +176,13 @@ export const projectContentByLocale = {
 		currentProject: {
 			number: '03',
 			title: 'Open-Environment Multimodal Sensing',
+			displayTitle: 'Multimodal Sensing',
+			displaySubtitle: 'Sensing in open environments',
 			institution: 'Tsinghua University Future Lab',
 			status: 'Current work',
 			summary: 'Multimodal perception in open environments.',
 			detail:
-				'Exploring gas sensing, acoustic information, and thermal sensing, with current emphasis on environmental interference, sensor response, cross-scene generalization, and multimodal modeling.',
+				'Currently exploring gas sensing, acoustic information, and thermal sensing, with current emphasis on environmental interference, sensor response, cross-scene generalization, and multimodal modeling.',
 			keywords: ['Multimodal Sensing', 'Electronic Olfaction', 'Acoustics', 'Thermal Sensing'],
 		},
 	},
@@ -181,10 +191,12 @@ export const projectContentByLocale = {
 			{
 				number: '01',
 				title: '神经音频离散编码',
+				displayTitle: '神经音频离散编码',
+				displaySubtitle: '多尺度音频表征',
 				institution: '清华大学',
 				descriptor: '面向神经音频系统的多尺度离散表征学习。',
 				description:
-					'围绕离散神经音频表征开展研究，采用双流量化设计，在不同时间分辨率下分别建模语义与声学信息。工作涵盖量化模块开发、替代量化方案、受控基线比较和消融评测。',
+					'围绕神经音频离散编码开展多尺度离散表征研究，采用双流量化设计，在不同时间分辨率下分别建模语义与声学信息。工作涵盖量化模块开发、替代量化方案、受控基线比较和消融评测。',
 				fields: [
 					{
 						label: '架构',
@@ -225,10 +237,12 @@ export const projectContentByLocale = {
 			{
 				number: '02',
 				title: '面向人机交互的呼吸感知',
+				displayTitle: '呼吸感知',
+				displaySubtitle: '呼吸与认知状态',
 				institution: '芝加哥大学',
 				descriptor: '利用生理感知与机器学习探索认知状态估计。',
 				description:
-					'参与面向人机交互的生理感知研究，探索利用机器学习在日常环境中估计认知状态；开发用于生理特征提取与认知负荷估计的信号处理和机器学习组件，并分析用户差异及实际感知挑战。',
+					'参与面向人机交互的呼吸感知研究，探索利用生理感知与机器学习在日常环境中估计认知状态；开发用于生理特征提取与认知负荷估计的信号处理和机器学习组件，并分析用户差异及实际感知挑战。',
 				fields: [
 					{
 						label: '贡献',
@@ -266,10 +280,12 @@ export const projectContentByLocale = {
 		currentProject: {
 			number: '03',
 			title: '开放环境多模态感知',
+			displayTitle: '多模态感知',
+			displaySubtitle: '开放环境中的感知',
 			institution: '清华大学未来实验室',
 			status: '在研',
 			summary: '开放环境中的多模态感知。',
-			detail: '探索气体传感、声学信息与热传感，当前重点关注环境干扰、传感器响应、跨场景泛化与多模态建模。',
+			detail: '正在探索气体传感、声学信息与热传感，当前重点关注环境干扰、传感器响应、跨场景泛化与多模态建模。',
 			keywords: ['多模态感知', '电子嗅觉', '声学', '热传感'],
 		},
 	},

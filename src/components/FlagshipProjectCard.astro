@@ -1,173 +1,90 @@
 ---
 import type { FlagshipProject } from '../data/projects';
-
-interface Props {
-	project: FlagshipProject;
-	primaryLabel: string;
-	topicsLabel: string;
-}
-
-const { project, primaryLabel, topicsLabel } = Astro.props;
+interface Props { project: FlagshipProject; topicsLabel: string; }
+const { project, topicsLabel } = Astro.props;
 const titleId = `project-${project.diagram}-title`;
 const diagramTitleId = `${project.diagram}-diagram-title`;
 const diagramDescriptionId = `${project.diagram}-diagram-description`;
+const copy = project.diagramCopy;
 ---
 
-<article
-	class:list={['flagship-card', `flagship-card--${project.diagram}`]}
-	tabindex="0"
-	aria-labelledby={titleId}
->
-	<div class="flagship-card__topline">
-		<span>{project.number} / {primaryLabel}</span>
-		<span>{project.institution}</span>
-	</div>
+<article class:list={['flagship-card', `flagship-card--${project.diagram}`]} tabindex="0" aria-labelledby={titleId}>
+  <div class="flagship-card__heading">
+    <h3 id={titleId}>{project.displayTitle}</h3>
+    <p>{project.displaySubtitle}</p>
+  </div>
+  <p class="project-institution">{project.institution}</p>
+  <p class="flagship-card__description">{project.description}</p>
 
-	<div class="flagship-card__heading">
-		<h3 id={titleId}>{project.title}</h3>
-		<p>{project.descriptor}</p>
-	</div>
+  <!-- HTML nodes retain their actual font size on phones; only connector lines scale. -->
+  <figure class="technical-diagram" role="img" aria-labelledby={diagramTitleId} aria-describedby={diagramDescriptionId}>
+    <figcaption id={diagramTitleId} class="sr-only">{copy.title}</figcaption>
+    <p id={diagramDescriptionId} class="sr-only">{copy.description}</p>
+    {project.diagram === 'audio' ? (
+      <div class="flow-diagram flow-diagram--audio" aria-hidden="true">
+        <div class="flow-pair flow-inputs">
+          <div class="diagram-node diagram-node--semantic">{project.diagramCopy.semanticFeatures}</div>
+          <div class="diagram-node diagram-node--acoustic">{project.diagramCopy.acousticFeatures}</div>
+        </div>
+        <svg class="flow-routing" viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M100 0V12H200V28 M300 0V12H200" /><path class="flow-tip" d="m196 23 4 5 4-5" /></svg>
+        <div class="diagram-node flow-center">{project.diagramCopy.fusion}</div>
+        <div class="flow-connector"></div>
+        <div class="diagram-node flow-center">{project.diagramCopy.sharedRepresentation}</div>
+        <div class="flow-connector"></div>
+        <div class="diagram-node flow-center">{project.diagramCopy.split}</div>
+        <svg class="flow-routing" viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M200 0V12H100V28 M200 12H300V28" /><path class="flow-tip" d="m96 23 4 5 4-5 M296 23l4 5 4-5" /></svg>
+        <div class="flow-pair flow-branches">
+          <div class="flow-branch flow-branch--semantic">
+            <div class="diagram-node diagram-node--semantic">
+              <strong>{project.diagramCopy.semanticBranch}</strong>
+              <span>{project.diagramCopy.semanticRate}</span>
+              <span>{project.diagramCopy.projector}</span>
+              <span>{project.diagramCopy.quantizer}</span>
+            </div>
+            <div class="flow-connector"></div>
+            <div class="diagram-node diagram-node--semantic diagram-node--token">{project.diagramCopy.semanticTokens}</div>
+          </div>
+          <div class="flow-branch flow-branch--acoustic">
+            <div class="diagram-node diagram-node--acoustic">
+              <strong>{project.diagramCopy.acousticBranch}</strong>
+              <span>{project.diagramCopy.acousticRate}</span>
+              <span>{project.diagramCopy.projector}</span>
+              <span>{project.diagramCopy.quantizer}</span>
+            </div>
+            <div class="flow-connector"></div>
+            <div class="diagram-node diagram-node--acoustic diagram-node--token">{project.diagramCopy.acousticTokens}</div>
+          </div>
+        </div>
+        <p class="technical-diagram__note">{project.diagramCopy.note}</p>
+      </div>
+    ) : (
+      <div class="flow-diagram flow-diagram--breath" aria-hidden="true">
+        <div class="diagram-node flow-center">
+          <span>{project.diagramCopy.signals}</span>
+          <svg class="breath-waveform" viewBox="0 0 180 22"><path d="M2 12C14 12 14 3 26 3S38 20 50 20 62 5 74 5 86 16 98 16 110 2 122 2 134 12 146 12 158 7 178 7" /></svg>
+        </div>
+        <div class="flow-connector"></div>
+        <div class="diagram-node flow-center"><strong>{project.diagramCopy.preprocessing}</strong><span>{project.diagramCopy.preprocessingDetail}</span></div>
+        <div class="flow-connector"></div>
+        <div class="diagram-node diagram-node--features flow-center"><strong>{project.diagramCopy.features}</strong><span>{project.diagramCopy.featuresDetail}</span></div>
+        <div class="flow-connector"></div>
+        <div class="diagram-node diagram-node--model flow-center">{project.diagramCopy.model}</div>
+        <svg class="flow-routing" viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M200 0V12H94V28" /><path class="flow-tip" d="m90 23 4 5 4-5" /></svg>
+        <div class="flow-pair flow-evaluation">
+          <div class="diagram-node diagram-node--evaluation">{project.diagramCopy.evaluation}</div>
+          <span class="flow-side-link"></span>
+          <div class="diagram-node diagram-node--experiments"><strong>{project.diagramCopy.experiments}</strong><span>{project.diagramCopy.experimentsDetail}</span></div>
+        </div>
+        <svg class="flow-routing" viewBox="0 0 400 30" preserveAspectRatio="none"><path d="M94 0V12H200V28" /><path class="flow-route--optional" d="M306 0V12H200" /><path class="flow-tip" d="m196 23 4 5 4-5" /></svg>
+        <div class="diagram-node diagram-node--output flow-center">{project.diagramCopy.output}</div>
+      </div>
+    )}
+  </figure>
 
-	<p class="flagship-card__description">{project.description}</p>
-
-	<div class="technical-diagram" aria-label={project.diagramCopy.ariaLabel}>
-		{project.diagram === 'audio' ? (
-			<svg
-				class="technical-diagram__svg"
-				viewBox="0 0 640 500"
-				role="img"
-				aria-labelledby={`${diagramTitleId} ${diagramDescriptionId}`}
-			>
-				<title id={diagramTitleId}>{project.diagramCopy.title}</title>
-				<desc id={diagramDescriptionId}>{project.diagramCopy.description}</desc>
-				<defs>
-					<marker id="audio-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-						<path d="M0,0 L7,3.5 L0,7 Z" class="diagram-arrowhead" />
-					</marker>
-				</defs>
-
-				<path class="diagram-edge diagram-edge--step-1" d="M170 72C170 91 286 82 306 102" marker-end="url(#audio-arrow)" />
-				<path class="diagram-edge diagram-edge--step-1" d="M470 72C470 91 354 82 334 102" marker-end="url(#audio-arrow)" />
-				<path class="diagram-edge diagram-edge--step-2" d="M320 150V176" marker-end="url(#audio-arrow)" />
-				<path class="diagram-edge diagram-edge--step-3" d="M320 228V258" marker-end="url(#audio-arrow)" />
-				<path class="diagram-edge diagram-edge--semantic" d="M320 304C320 324 170 316 170 336" marker-end="url(#audio-arrow)" />
-				<path class="diagram-edge diagram-edge--acoustic" d="M320 304C320 324 470 316 470 336" marker-end="url(#audio-arrow)" />
-				<path class="diagram-edge diagram-edge--semantic" d="M170 432V454" marker-end="url(#audio-arrow)" />
-				<path class="diagram-edge diagram-edge--acoustic" d="M470 432V454" marker-end="url(#audio-arrow)" />
-
-				<g class="diagram-node diagram-node--step-1">
-					<rect x="30" y="12" width="280" height="60" rx="4" />
-					<text x="170" y="48">{project.diagramCopy.semanticFeatures}</text>
-				</g>
-				<g class="diagram-node diagram-node--acoustic diagram-node--step-1">
-					<rect x="330" y="12" width="280" height="60" rx="4" />
-					<text x="470" y="48">{project.diagramCopy.acousticFeatures}</text>
-				</g>
-				<g class="diagram-node diagram-node--step-2">
-					<rect x="245" y="102" width="150" height="48" rx="4" />
-					<text x="320" y="132">{project.diagramCopy.fusion}</text>
-				</g>
-				<g class="diagram-node diagram-node--step-3">
-					<rect x="190" y="176" width="260" height="52" rx="4" />
-					<text x="320" y="208">{project.diagramCopy.sharedRepresentation}</text>
-				</g>
-				<g class="diagram-node diagram-node--step-4">
-					<rect x="265" y="258" width="110" height="46" rx="4" />
-					<text x="320" y="286">{project.diagramCopy.split}</text>
-				</g>
-				<g class="diagram-node diagram-node--semantic diagram-node--step-5">
-					<rect x="30" y="336" width="280" height="96" rx="4" />
-					<text x="170" y="361">{project.diagramCopy.semanticBranch}</text>
-					<text class="diagram-node__detail" x="170" y="383">{project.diagramCopy.semanticRate}</text>
-					<text class="diagram-node__detail" x="170" y="404">{project.diagramCopy.projector}</text>
-					<text class="diagram-node__detail" x="170" y="425">{project.diagramCopy.quantizer}</text>
-				</g>
-				<g class="diagram-node diagram-node--acoustic diagram-node--step-5">
-					<rect x="330" y="336" width="280" height="96" rx="4" />
-					<text x="470" y="361">{project.diagramCopy.acousticBranch}</text>
-					<text class="diagram-node__detail" x="470" y="383">{project.diagramCopy.acousticRate}</text>
-					<text class="diagram-node__detail" x="470" y="404">{project.diagramCopy.projector}</text>
-					<text class="diagram-node__detail" x="470" y="425">{project.diagramCopy.quantizer}</text>
-				</g>
-				<g class="diagram-node diagram-node--semantic diagram-node--token diagram-node--step-6">
-					<rect x="60" y="454" width="220" height="40" rx="4" />
-					<text x="170" y="480">{project.diagramCopy.semanticTokens}</text>
-				</g>
-				<g class="diagram-node diagram-node--acoustic diagram-node--token diagram-node--step-7">
-					<rect x="360" y="454" width="220" height="40" rx="4" />
-					<text x="470" y="480">{project.diagramCopy.acousticTokens}</text>
-				</g>
-			</svg>
-		) : (
-			<svg
-				class="technical-diagram__svg"
-				viewBox="0 0 640 500"
-				role="img"
-				aria-labelledby={`${diagramTitleId} ${diagramDescriptionId}`}
-			>
-				<title id={diagramTitleId}>{project.diagramCopy.title}</title>
-				<desc id={diagramDescriptionId}>{project.diagramCopy.description}</desc>
-				<defs>
-					<marker id="breath-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
-						<path d="M0,0 L7,3.5 L0,7 Z" class="diagram-arrowhead" />
-					</marker>
-				</defs>
-
-				<path class="diagram-edge diagram-edge--step-1" d="M320 76V102" marker-end="url(#breath-arrow)" />
-				<path class="diagram-edge diagram-edge--step-2" d="M320 154V182" marker-end="url(#breath-arrow)" />
-				<path class="diagram-edge diagram-edge--step-3" d="M320 234V262" marker-end="url(#breath-arrow)" />
-				<path class="diagram-edge diagram-edge--step-4" d="M320 314C320 334 180 329 180 352" marker-end="url(#breath-arrow)" />
-				<path class="diagram-edge diagram-edge--optional" d="M290 378H350" marker-end="url(#breath-arrow)" />
-				<path class="diagram-edge diagram-edge--step-5" d="M180 404C180 427 282 417 310 438" marker-end="url(#breath-arrow)" />
-				<path class="diagram-edge diagram-edge--optional" d="M460 404C460 427 358 417 330 438" marker-end="url(#breath-arrow)" />
-
-				<g class="diagram-node diagram-node--signal diagram-node--step-1">
-					<rect x="170" y="12" width="300" height="64" rx="4" />
-					<text x="320" y="34">{project.diagramCopy.signals}</text>
-					<path class="breath-waveform" d="M236 57C248 57 248 44 260 44S272 65 284 65 296 48 308 48 320 60 332 60 344 43 356 43 368 57 380 57 392 50 404 50" />
-				</g>
-				<g class="diagram-node diagram-node--step-2">
-					<rect x="135" y="102" width="370" height="52" rx="4" />
-					<text x="320" y="124">{project.diagramCopy.preprocessing}</text>
-					<text class="diagram-node__detail" x="320" y="142">{project.diagramCopy.preprocessingDetail}</text>
-				</g>
-				<g class="diagram-node diagram-node--features diagram-node--step-3">
-					<rect x="135" y="182" width="370" height="52" rx="4" />
-					<text x="320" y="204">{project.diagramCopy.features}</text>
-					<text class="diagram-node__detail" x="320" y="222">{project.diagramCopy.featuresDetail}</text>
-				</g>
-				<g class="diagram-node diagram-node--model diagram-node--step-4">
-					<rect x="205" y="262" width="230" height="52" rx="4" />
-					<text x="320" y="292">{project.diagramCopy.model}</text>
-				</g>
-				<g class="diagram-node diagram-node--evaluation diagram-node--step-5">
-					<rect x="70" y="352" width="220" height="52" rx="4" />
-					<text x="180" y="382">{project.diagramCopy.evaluation}</text>
-				</g>
-				<g class="diagram-node diagram-node--experiments diagram-node--step-6">
-					<rect x="350" y="352" width="220" height="52" rx="4" />
-					<text x="460" y="374">{project.diagramCopy.experiments}</text>
-					<text class="diagram-node__detail" x="460" y="392">{project.diagramCopy.experimentsDetail}</text>
-				</g>
-				<g class="diagram-node diagram-node--output diagram-node--step-7">
-					<rect x="205" y="438" width="230" height="49" rx="4" />
-					<text x="320" y="468">{project.diagramCopy.output}</text>
-				</g>
-			</svg>
-		)}
-		{project.diagram === 'audio' && <p class="technical-diagram__note">{project.diagramCopy.note}</p>}
-	</div>
-
-	<dl class="flagship-card__fields">
-		{project.fields.map((field) => (
-			<div>
-				<dt>{field.label}</dt>
-				<dd>{field.text}</dd>
-			</div>
-		))}
-	</dl>
-
-	<ul class="tag-list tag-list--dark" aria-label={`${project.title} ${topicsLabel}`}>
-		{project.keywords.map((keyword) => <li>{keyword}</li>)}
-	</ul>
+  <dl class="flagship-card__fields">
+    {project.fields.map(field => <div><dt>{field.label}</dt>{' '}<dd>{field.text}</dd></div>)}
+  </dl>
+  <ul class="tag-list" aria-label={`${project.title} ${topicsLabel}`}>
+    {project.keywords.map(keyword => <li>{keyword}</li>)}
+  </ul>
 </article>

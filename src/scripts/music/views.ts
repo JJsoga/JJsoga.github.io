@@ -68,12 +68,12 @@ export function drawVisual(canvas: HTMLCanvasElement, project: Project, events: 
   const ctx = canvas.getContext('2d'); if (!ctx) return;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, width, height);
   const marker = Math.min(120, width * .28), scale = (width - marker - 20) / MUSIC_CONFIG.visualLookAhead;
-  ctx.font = '11px system-ui'; ctx.fillStyle = '#656c69'; ctx.fillText('NOW', marker - 12, 19);
+  ctx.font = '14px system-ui'; ctx.fillStyle = '#62584c'; ctx.fillText('NOW', marker - 12, 19);
   ctx.strokeStyle = '#a32d32'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(marker, 25); ctx.lineTo(marker, height); ctx.stroke();
   project.tracks.forEach((track, index) => {
     const top = 35 + index * laneHeight;
-    ctx.globalAlpha = 1; ctx.shadowBlur = 0; ctx.fillStyle = '#656c69'; ctx.fillText(track.name, 8, top + 13);
-    ctx.strokeStyle = '#d8dcd7'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, top + laneHeight - 1); ctx.lineTo(width, top + laneHeight - 1); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0; ctx.fillStyle = '#62584c'; ctx.fillText(track.name, 8, top + 13);
+    ctx.strokeStyle = '#cbbba8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(0, top + laneHeight - 1); ctx.lineTo(width, top + laneHeight - 1); ctx.stroke();
     for (const event of events) {
       if (event.trackId !== track.id) continue;
       const end = event.start + event.duration;
@@ -86,7 +86,7 @@ export function drawVisual(canvas: HTMLCanvasElement, project: Project, events: 
       const tail = Math.max(x, marker + (end - sheetStart) * scale);
       const pitchClass = ((event.pitch % 12) + 12) % 12;
       const y = top + 48 - (pitchClass - 5.5) * 1.8;
-      const color = `hsl(${pitchClass * 30 + 205} 48% 38%)`;
+      const color = `hsl(${pitchClass * 6 + 5} ${45 + (pitchClass % 3) * 10}% ${30 + (pitchClass % 2) * 8}%)`;
       const flash = active && position - event.start < .12;
       ctx.globalAlpha = ended ? Math.max(0, 1 - (position - end) / MUSIC_CONFIG.visualFade) : active ? 1 : .5;
       const style = instrumentStyles[track.instrument];
@@ -94,7 +94,7 @@ export function drawVisual(canvas: HTMLCanvasElement, project: Project, events: 
       ctx.beginPath(); ctx.moveTo(x + 8, y); ctx.lineTo(Math.min(width + 10, tail), y); ctx.stroke();
       symbol(ctx, pitchShape(event.pitch, palette), x, y, flash && !reduced ? 13 : 10);
       ctx.fillStyle = active ? color : '#f5f5f1'; ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
-      ctx.fillStyle = '#303734'; ctx.font = '10px system-ui'; ctx.fillText(noteName(event.pitch), x - 9, y + 22);
+      ctx.fillStyle = '#302b25'; ctx.font = '14px system-ui'; ctx.fillText(noteName(event.pitch), x - 9, y + 22);
     }
   });
   ctx.globalAlpha = 1; ctx.shadowBlur = 0;

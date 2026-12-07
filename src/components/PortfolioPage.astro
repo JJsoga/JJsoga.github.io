@@ -59,11 +59,6 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 					<h1 id="hero-title">{content.profile.name}</h1>
 					<p class="hero__headline">{content.profile.headline}</p>
 					<p class="hero__bio">{content.profile.bio}</p>
-					<ul class="hero__facts" aria-label={content.labels.academicStandingAria}>
-						<li><strong>{content.profile.education.gpa}</strong></li>
-						<li><strong>{content.profile.education.rank}</strong></li>
-						<li><span>{content.profile.university} · {content.profile.education.period}</span></li>
-					</ul>
 					<div class="hero__actions" aria-label={content.labels.profileLinksAria}>
 						{content.profile.links.map((link, index) => (
 							<a
@@ -72,25 +67,20 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 								target={link.external ? '_blank' : undefined}
 								rel={link.external ? 'noreferrer' : undefined}
 							>
-								{link.label} <span aria-hidden="true">↗</span>
+								{link.label}
 							</a>
 						))}
 					</div>
 				</div>
 			</div>
-			<a class="scroll-cue" href="#work">
-				<span>{content.labels.scrollCue}</span>
-				<span aria-hidden="true">↓</span>
-			</a>
 		</section>
 
 		<section class="section work" id="work" aria-labelledby="work-title">
-			<h2 class="section-kicker section-label" id="work-title">{content.labels.workSection}</h2>
+			<h2 class="section-heading" id="work-title">{content.labels.workSection}</h2>
 			<div class="flagship-grid">
 				{projects.flagshipProjects.map((project) => (
 					<FlagshipProjectCard
 						project={project}
-						primaryLabel={content.labels.primaryProject}
 						topicsLabel={content.labels.projectTopics}
 					/>
 				))}
@@ -99,7 +89,7 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 		</section>
 
 		<section class="section education" id="education" aria-labelledby="education-title">
-			<h2 class="section-kicker section-label" id="education-title">{content.labels.educationSection}</h2>
+			<h2 class="section-heading" id="education-title">{content.labels.educationSection}</h2>
 			<div class="education-group">
 				<article class="education-card">
 					<div>
@@ -107,7 +97,6 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 						<h3>{content.profile.program}</h3>
 					</div>
 					<div class="education-card__standing">
-						<span>{content.labels.academicStanding}</span>
 						<div>
 							<strong>{content.profile.education.gpa}</strong>
 							<strong>{content.profile.education.rank}</strong>
@@ -134,7 +123,7 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 		</section>
 
 		<section class="section awards" id="awards" aria-labelledby="awards-title">
-			<h2 class="section-kicker section-label" id="awards-title">{content.labels.awardsSection}</h2>
+			<h2 class="section-heading" id="awards-title">{content.labels.awardsSection}</h2>
 			<ul class="award-list">
 				{content.awards.map((award) => <li><strong>{award}</strong></li>)}
 			</ul>
@@ -143,7 +132,7 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 		<section class="contact" id="contact" aria-labelledby="contact-title">
 			<div class="contact__inner">
 				<div class="contact__intro">
-					<h2 class="section-kicker section-kicker--light" id="contact-title">{content.labels.contactSection}</h2>
+					<h2 class="section-heading" id="contact-title">{content.labels.contactSection}</h2>
 					<p>{content.labels.contactCopy}</p>
 				</div>
 				<div class="contact-links" aria-label={content.labels.contactLinksAria}>
@@ -153,7 +142,7 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 							target={link.external ? '_blank' : undefined}
 							rel={link.external ? 'noreferrer' : undefined}
 						>
-							{link.label}<span aria-hidden="true">↗</span>
+							{link.label}
 						</a>
 					))}
 				</div>
@@ -165,7 +154,7 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 		<div>
 			<p>© {currentYear} {content.profile.name}</p>
 			<p>{content.profile.university}</p>
-			<a href="#top">{content.labels.backToTop} <span aria-hidden="true">↑</span></a>
+			<a href="#top">{content.labels.backToTop}</a>
 		</div>
 	</footer>
 </BaseLayout>
@@ -175,19 +164,4 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 		color: var(--accent);
 	}
 
-	@media (max-width: 700px) {
-		.nav-shell {
-			flex-wrap: wrap;
-			gap: 0.25rem 0.75rem;
-		}
-
-		.header-controls {
-			flex-basis: 100%;
-			justify-content: space-between;
-		}
-
-		.primary-nav ul {
-			gap: clamp(0.6rem, 3vw, 1rem);
-		}
-	}
 </style>
