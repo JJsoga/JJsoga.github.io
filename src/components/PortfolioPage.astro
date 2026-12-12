@@ -58,24 +58,22 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 		<section class="hero" id="top" aria-labelledby="hero-title">
 			<div class="hero__inner">
 				<div class="hero__copy">
-					<div class="hero__identity">
-						<figure class="hero__portrait">
-							<Image
-								src={profilePic}
-								alt={content.labels.portraitAlt}
-								widths={[160, 208, 320]}
-								sizes="(max-width: 600px) 76px, 88px"
-								format="webp"
-								quality={86}
-								loading="eager"
-								fetchpriority="high"
-								decoding="async"
-							/>
-						</figure>
-						<div class="hero__heading">
-							<h1 id="hero-title">{content.profile.name}</h1>
-							<p class="hero__headline">{content.profile.headline}</p>
-						</div>
+					<figure class="hero__portrait">
+						<Image
+							src={profilePic}
+							alt={content.labels.portraitAlt}
+							widths={[228, 264, 396]}
+							sizes="(max-width: 600px) 114px, 132px"
+							format="webp"
+							quality={86}
+							loading="eager"
+							fetchpriority="high"
+							decoding="async"
+						/>
+					</figure>
+					<div class="hero__heading">
+						<h1 id="hero-title">{content.profile.name}</h1>
+						<p class="hero__headline">{content.profile.headline}</p>
 					</div>
 					<p class="hero__bio">{content.profile.bio}</p>
 					<div class="hero__actions" aria-label={content.labels.profileLinksAria}>
