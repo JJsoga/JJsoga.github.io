@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FlagshipProjectCard from './FlagshipProjectCard.astro';
 import ProjectCard from './ProjectCard.astro';
+import profilePic from '../assets/profilepic.jpg';
 import { profileContentByLocale, type SiteLocale } from '../data/profile';
 import { projectContentByLocale } from '../data/projects';
 
@@ -56,8 +58,25 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 		<section class="hero" id="top" aria-labelledby="hero-title">
 			<div class="hero__inner">
 				<div class="hero__copy">
-					<h1 id="hero-title">{content.profile.name}</h1>
-					<p class="hero__headline">{content.profile.headline}</p>
+					<div class="hero__identity">
+						<figure class="hero__portrait">
+							<Image
+								src={profilePic}
+								alt={content.labels.portraitAlt}
+								widths={[160, 208, 320]}
+								sizes="(max-width: 600px) 76px, 88px"
+								format="webp"
+								quality={86}
+								loading="eager"
+								fetchpriority="high"
+								decoding="async"
+							/>
+						</figure>
+						<div class="hero__heading">
+							<h1 id="hero-title">{content.profile.name}</h1>
+							<p class="hero__headline">{content.profile.headline}</p>
+						</div>
+					</div>
 					<p class="hero__bio">{content.profile.bio}</p>
 					<div class="hero__actions" aria-label={content.labels.profileLinksAria}>
 						{content.profile.links.map((link, index) => (

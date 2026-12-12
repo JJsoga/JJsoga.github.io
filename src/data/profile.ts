@@ -95,6 +95,7 @@ export const profileContentByLocale = {
 			backToTop: 'Back to top',
 			primaryProject: 'Primary project',
 			projectTopics: 'topics',
+			portraitAlt: 'Portrait of Hexin Chen',
 		},
 	},
 	zh: {
@@ -176,6 +177,7 @@ export const profileContentByLocale = {
 			backToTop: '返回顶部',
 			primaryProject: '重点项目',
 			projectTopics: '相关主题',
+			portraitAlt: '陈鹤鑫的照片',
 		},
 	},
 } as const;
