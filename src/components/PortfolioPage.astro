@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FlagshipProjectCard from './FlagshipProjectCard.astro';
 import ProjectCard from './ProjectCard.astro';
+import mottoFormula from '../assets/motto.svg?url';
 import profilePic from '../assets/profilepic.jpg';
 import { profileContentByLocale, type SiteLocale } from '../data/profile';
 import { projectContentByLocale } from '../data/projects';
@@ -169,9 +170,24 @@ const playHref = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/play/`;
 
 	<footer class="site-footer">
 		<div>
-			<p>© {currentYear} {content.profile.name}</p>
-			<p>{content.profile.university}</p>
-			<a href="#top">{content.labels.backToTop}</a>
+			<figure class="motto" id="motto">
+				<figcaption lang="en">What is the meaning of <em>life and existence?</em></figcaption>
+				<img
+					src={mottoFormula}
+					width="320"
+					height="54"
+					alt={locale === 'zh'
+						? '当 t 趋于无穷大时，f(t) 趋于零，并不能推出 f(t) 从零到无穷大的积分为零。'
+						: 'If f(t) tends to zero as t tends to infinity, it does not follow that the integral of f(t) from zero to infinity is zero.'}
+				/>
+			</figure>
+			<div class="footer-details">
+				<div>
+					<p>© {currentYear} {content.profile.name}</p>
+					<p>{content.profile.university}</p>
+				</div>
+				<a href="#top">{content.labels.backToTop} <span aria-hidden="true">↑</span></a>
+			</div>
 		</div>
 	</footer>
 </BaseLayout>

@@ -146,9 +146,15 @@
   .contact-links { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
   .contact-links a { min-height: 2.75rem; display: inline-flex; align-items: center; color: var(--accent); text-decoration: underline; text-underline-offset: .3em; }
   .contact-links a:hover { text-decoration-thickness: 2px; }
-  .site-footer { padding-block: 1.5rem; color: var(--muted); }
-  .site-footer > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.5rem; border-top: 1px solid rgb(203 187 168 / 0.75); padding-top: 1.5rem; font-size: .9375rem; }
-  .site-footer a { color: var(--accent); }
+  .site-footer { padding-bottom: 2.25rem; color: var(--muted); }
+  .site-footer > div { display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem 2rem; border-top: 1px solid rgb(203 187 168 / 0.75); padding-top: 2.25rem; font-size: .9375rem; }
+  .motto { flex: 1 1 24rem; min-width: 0; }
+  .motto figcaption { font: 400 clamp(1rem, 4.85vw, 1.3125rem)/1.35 "Iowan Old Style", Baskerville, "Times New Roman", serif; color: var(--ink); text-wrap: balance; }
+  .motto img { display: block; width: min(100%, 19.5rem); height: auto; margin-top: .625rem; }
+  .footer-details { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem clamp(1rem, 5vw, 4rem); }
+  .footer-details p:first-child { color: var(--ink); }
+  .site-footer a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; color: var(--accent); }
+  .site-footer a:hover { text-decoration: underline; text-underline-offset: .3em; }
 }
 
 @media (max-width: 999px) {
@@ -161,6 +167,10 @@
   .header-controls { flex-basis: 100%; justify-content: space-between; gap: .75rem; }
   .primary-nav ul { column-gap: 1rem; }
   .coursework-groups { grid-template-columns: 1fr; gap: 1.5rem; }
+  .site-footer { padding-bottom: 1.5rem; }
+  .site-footer > div { padding-top: 1.75rem; }
+  .footer-details { width: 100%; }
+  .motto img { width: min(100%, 18.75rem); }
 }
 @media (max-width: 600px) {
   :root { --section-space: 2.5rem; --gutter: 1rem; }
